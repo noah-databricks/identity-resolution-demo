@@ -1,0 +1,45 @@
+# One bundle for the whole Larkhaven identity-resolution demo. Deploy it with:
+#   ./deploy.sh <databricks-cli-profile>
+# See deploy/README.md.
+bundle:
+  name: larkhaven-identity-resolution
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Catalog for the demo. deploy.sh creates it if it does not exist.
+    default: larkhaven_identity_demo
+  release_id:
+    description: Release to build, publish and import into the Steward app.
+    default: splink-v4-release
+  source_table:
+    description: Resolver input. deploy.sh sets <catalog>.source.source_identity_records unless SOURCE_TABLE points at a Snowflake-federated table.
+    default: larkhaven_identity_demo.source.source_identity_records
+  review_model:
+    description: Primary model for the Steward agent (Unity AI Gateway falls back to GPT-5.5, then Claude Sonnet 5).
+    default: models/system.ai.databricks-gpt-5-6-sol
+
+sync:
+  paths:
+    - .
+    - ../synthetic-data
+    - ../resolution/splink_v4
+    - ../apps/steward
+    - ../apps/identity-presenter
+  exclude:  # .venv and __pycache__ are already excluded through .gitignore
+    - "../apps/steward/screenshots/**"
+    - "../apps/steward/mlflow.db"
+    - "../apps/identity-presenter/tests/**"
+
+targets:
+  default:
+    default: true
+    mode: production
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}
+    presets:
+      tags:
+        customer: larkhaven
+        data_class: synthetic

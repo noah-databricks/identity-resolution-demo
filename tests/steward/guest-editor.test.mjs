@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const source=await readFile(new URL('../../apps/steward/static/guest-editor.js',import.meta.url),'utf8');
+const {GuestDraft}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const data={records:[{record_key:'a',name:'James'},{record_key:'b',name:'J',email:'j@example.test'},{record_key:'c',name:'Julia'}],current_groups:[['a','b'],['c']]};
+const d=new GuestDraft(data);
+assert.equal(d.action(),'PARTITION');
+d.choose(2,'name');assert.equal(d.active,1);assert.deepEqual(d.groups,data.current_groups);
+d.choose(1,'name');assert.equal(d.choices()[0].name,'b');
+d.move(1,1);assert.equal(d.choices()[0].name,'a');assert.deepEqual(d.groups,[['a'],['c','b']]);
+d.undo();assert.equal(d.choices()[0].name,'b');
+d.move(1,2);assert.equal(d.action(),'SEPARATE');assert.equal(d.groups.length,3);
+d.arrange('MERGE');assert.equal(d.action(),'MERGE');assert.equal(d.groups.flat().length,3);
+const restored=new GuestDraft({...data,golden_fields:[{name:'b'}, {name:'c'}]});assert.equal(restored.winner(0,'name'),'b');
+console.log('Guest folder state, cross-guest selection, provenance, split, merge and Undo passed.');

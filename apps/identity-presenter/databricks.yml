@@ -1,0 +1,25 @@
+bundle:
+  name: larkhaven-identity-presenter
+
+resources:
+  apps:
+    identity_presenter:
+      name: larkhaven-identity-presenter
+      description: Presenter explainer for Larkhaven identity resolution (Splink v4 release evidence, read-only)
+      source_code_path: .
+
+sync:
+  exclude:
+    - "venv/**"
+    - ".venv/**"
+    - "tests/**"
+    - "__pycache__/**"
+    - "**/__pycache__/**"
+    - ".pytest_cache/**"
+    - "pyproject.toml"
+    - "uv.lock"
+
+targets:
+  demo:
+    default: true
+    workspace:

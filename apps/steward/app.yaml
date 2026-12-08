@@ -1,0 +1,8 @@
+command: ['python', 'api.py']
+env:
+  - name: LAKEBASE_ENDPOINT
+    value: projects/larkhaven-steward/branches/production/endpoints/primary
+  - name: REVIEW_MODEL
+    value: larkhaven_identity_demo.steward_ai.review_agent
+  - name: MLFLOW_EXPERIMENT_ID
+    valueFrom: experiment

@@ -1,0 +1,17 @@
+{
+  "comment": "Steward review agent: GPT-5.6 Sol, with GPT-5.5 then Claude Sonnet 5 as Unity Gateway fallbacks on 429/5xx",
+  "config": {
+    "routing": {
+      "destinations": [
+        {"name": "sol-6", "destination_type": "DESTINATION_TYPE_PAY_PER_TOKEN_FOUNDATION_MODEL",
+         "pay_per_token_config": {"model": "models/system.ai.databricks-gpt-5-6-sol"}, "traffic_percentage": 100}
+      ],
+      "fallback": {"destinations": [
+        {"name": "gpt-5-5", "destination_type": "DESTINATION_TYPE_PAY_PER_TOKEN_FOUNDATION_MODEL",
+         "pay_per_token_config": {"model": "models/system.ai.databricks-gpt-5-5"}},
+        {"name": "claude-sonnet-5", "destination_type": "DESTINATION_TYPE_PAY_PER_TOKEN_FOUNDATION_MODEL",
+         "pay_per_token_config": {"model": "models/system.ai.databricks-claude-sonnet-5"}}
+      ]}
+    }
+  }
+}

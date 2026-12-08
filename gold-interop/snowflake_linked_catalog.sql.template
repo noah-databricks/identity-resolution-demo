@@ -1,0 +1,38 @@
+-- Run in Snowflake as ACCOUNTADMIN. Replace only __DATABRICKS_OAUTH_SECRET__ at
+-- execution time from the local keychain; never save the rendered statement.
+CREATE OR REPLACE CATALOG INTEGRATION DATABRICKS_LARKHAVEN_GOLD
+  CATALOG_SOURCE = ICEBERG_REST
+  TABLE_FORMAT = ICEBERG
+  REST_CONFIG = (
+    CATALOG_URI = 'https://<workspace-host>/api/2.1/unity-catalog/iceberg-rest'
+    CATALOG_NAME = 'larkhaven_identity_demo'
+    ACCESS_DELEGATION_MODE = VENDED_CREDENTIALS
+  )
+  REST_AUTHENTICATION = (
+    TYPE = OAUTH
+    OAUTH_TOKEN_URI = 'https://<workspace-host>/oidc/v1/token'
+    OAUTH_CLIENT_ID = 'b716a2c8-db17-42b3-af66-09dcef2c01a8'
+    OAUTH_CLIENT_SECRET = '__DATABRICKS_OAUTH_SECRET__'
+    OAUTH_ALLOWED_SCOPES = ('all-apis')
+  )
+  ENABLED = TRUE;
+
+CREATE DATABASE IF NOT EXISTS LARKHAVEN_DATABRICKS_GOLD
+  LINKED_CATALOG = (
+    CATALOG = 'DATABRICKS_LARKHAVEN_GOLD'
+    ALLOWED_NAMESPACES = ('gold')
+  )
+  COMMENT = 'Read-only Databricks Gold via Unity Catalog Iceberg REST';
+
+-- Unity Catalog namespaces and table names arrive as case-sensitive lowercase
+-- identifiers. Grant the demo consumer role access to the linked objects.
+GRANT USAGE ON DATABASE LARKHAVEN_DATABRICKS_GOLD TO ROLE LARKHAVEN_ANALYST;
+GRANT USAGE ON SCHEMA LARKHAVEN_DATABRICKS_GOLD."gold" TO ROLE LARKHAVEN_ANALYST;
+GRANT SELECT ON ALL ICEBERG TABLES IN SCHEMA LARKHAVEN_DATABRICKS_GOLD."gold"
+  TO ROLE LARKHAVEN_ANALYST;
+GRANT SELECT ON FUTURE ICEBERG TABLES IN SCHEMA LARKHAVEN_DATABRICKS_GOLD."gold"
+  TO ROLE LARKHAVEN_ANALYST;
+
+SHOW SCHEMAS IN DATABASE LARKHAVEN_DATABRICKS_GOLD;
+SELECT COUNT(*) AS resolved_customers
+FROM LARKHAVEN_DATABRICKS_GOLD."gold"."customer_master";

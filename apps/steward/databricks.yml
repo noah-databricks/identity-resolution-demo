@@ -1,0 +1,41 @@
+bundle:
+  name: larkhaven-steward
+
+resources:
+  apps:
+    steward:
+      name: larkhaven-steward
+      description: Larkhaven identity review workspace
+      source_code_path: .
+      resources:
+        - name: postgres
+          postgres:
+            branch: projects/larkhaven-steward/branches/production
+            database: projects/larkhaven-steward/branches/production/databases/databricks-postgres
+            permission: CAN_CONNECT_AND_CREATE
+        - name: experiment
+          experiment:
+            experiment_id: '2519589935607217'
+            permission: CAN_EDIT
+      config:
+        command: ['python', 'api.py']
+        env:
+          # PGHOST, PGDATABASE and PGUSER are injected from the postgres resource.
+          - name: LAKEBASE_ENDPOINT
+            value: projects/larkhaven-steward/branches/production/endpoints/primary
+          - name: REVIEW_MODEL
+            value: larkhaven_identity_demo.steward_ai.review_agent
+          - name: MLFLOW_EXPERIMENT_ID
+            value_from: experiment
+
+sync:
+  exclude:
+    - .venv/**
+    - __pycache__/**
+    - .pytest_cache/**
+    - screenshots/**
+
+targets:
+  demo:
+    default: true
+    workspace:

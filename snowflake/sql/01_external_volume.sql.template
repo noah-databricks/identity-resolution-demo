@@ -1,0 +1,23 @@
+-- Substitute the Terraform outputs; never place secrets in this file.
+USE ROLE ACCOUNTADMIN;
+
+CREATE OR REPLACE EXTERNAL VOLUME LARKHAVEN_ICEBERG_VOLUME
+  STORAGE_LOCATIONS = (
+    (
+      NAME = 'larkhaven_sydney'
+      STORAGE_PROVIDER = 'S3'
+      STORAGE_BASE_URL = 's3://__BUCKET_NAME__/snowflake/'
+      STORAGE_AWS_ROLE_ARN = '__SNOWFLAKE_ROLE_ARN__'
+      STORAGE_AWS_EXTERNAL_ID = 'larkhaven-identity-demo'
+    )
+  )
+  ALLOW_WRITES = TRUE
+  COMMENT = 'Synthetic Larkhaven Snowflake-managed Iceberg tables';
+
+-- Lets Databricks retrieve Iceberg metadata and read the underlying Parquet
+-- files directly instead of falling back to Snowflake JDBC.
+GRANT USAGE ON EXTERNAL VOLUME LARKHAVEN_ICEBERG_VOLUME
+  TO ROLE LARKHAVEN_DATABRICKS_READER;
+
+DESC EXTERNAL VOLUME LARKHAVEN_ICEBERG_VOLUME;
+SELECT SYSTEM$VERIFY_EXTERNAL_VOLUME('LARKHAVEN_ICEBERG_VOLUME');

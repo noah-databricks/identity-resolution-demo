@@ -1,0 +1,9 @@
+{
+  "source_run_id": "demo-hybrid-v2-3",
+  "release_job_run_id": 306060156836139,
+  "snapshots": {
+    "sources": {"table": "larkhaven_identity_demo.resolution.operational_source_snapshot", "version": 0, "row_count": 150000},
+    "mappings": {"table": "larkhaven_identity_demo.resolution.operational_mapping_snapshot", "version": 0, "row_count": 150000},
+    "decisions": {"table": "larkhaven_identity_demo.resolution.operational_review_evidence_snapshot", "version": 0, "row_count": 3141}
+  }
+}

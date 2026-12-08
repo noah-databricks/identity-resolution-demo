@@ -1,0 +1,42 @@
+name: pipeline_artifact_manifests
+qualified_name: resolution.pipeline_artifact_manifests
+classification: evaluator-visible
+owner: automated_resolution_pipeline
+primary_key: [prediction_version]
+immutable_when: status == FROZEN
+columns:
+  prediction_version: {type: string, nullable: false}
+  resolver_version: {type: string, nullable: false}
+  status: {type: string, nullable: false, allowed: [FROZEN]}
+  source_content_hash: {type: string, nullable: false}
+  search_records_content_hash: {type: string, nullable: false}
+  candidate_content_hash: {type: string, nullable: false}
+  decision_content_hash: {type: string, nullable: false}
+  gold_content_hash: {type: string, nullable: false}
+  source_record_count: {type: bigint, nullable: false}
+  search_record_count: {type: bigint, nullable: false}
+  candidate_pair_count: {type: bigint, nullable: false}
+  decision_pair_count: {type: bigint, nullable: false}
+  gold_customer_count: {type: bigint, nullable: false}
+  frozen_at: {type: timestamp, nullable: false}
+hash_rules:
+  - Hash canonical, sorted row hashes rather than physical Delta file bytes.
+  - Exclude timestamps, prediction version and resolution run ID from artifact hashes.
+  - Include embedding model, dimensions, text hashes and vector values in search_records_content_hash.
+  - Include every retained route, rank, similarity, representation and scope in candidate_content_hash.
+  - Include pair decisions, evidence, safeguards and policy version in decision_content_hash.
+  - Include customer membership and survivorship outputs in gold_content_hash.
+repeat_gate:
+  description: Current and repeat manifests must use the same resolver and have identical hashes and counts for every artifact.
+  compared_fields:
+    - resolver_version
+    - source_content_hash
+    - search_records_content_hash
+    - candidate_content_hash
+    - decision_content_hash
+    - gold_content_hash
+    - source_record_count
+    - search_record_count
+    - candidate_pair_count
+    - decision_pair_count
+    - gold_customer_count

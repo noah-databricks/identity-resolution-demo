@@ -1,0 +1,566 @@
+{
+  "case_id": "review-5174dfc6c5b94ef017bdb8e436d8ad9e",
+  "source_run_id": "splink-v4-fixture",
+  "version": 1,
+  "records": [
+    {
+      "record_key": "a00000",
+      "source_system": "Bookings",
+      "source_record_id": "A00000",
+      "name": "Amelia Nguyen",
+      "email": "amelia.nguyen@example.com",
+      "phone": "+61 400 111 222",
+      "date_of_birth": "1988-04-12",
+      "address": "12 Bay St, Double Bay, NSW, 2000, AU",
+      "contact_context": null,
+      "given_name": "Amelia",
+      "family_name": "Nguyen",
+      "work_email": null,
+      "work_phone": null,
+      "work_address": null,
+      "company_name": null,
+      "source_updated_at": "2026-09-01T10:00:00"
+    },
+    {
+      "record_key": "b00000",
+      "source_system": "Opera PMS",
+      "source_record_id": "B00000",
+      "name": "Amelia Nguyen",
+      "email": "amelia@example.com",
+      "phone": "+61 499 000 000",
+      "date_of_birth": null,
+      "address": "12 Bay St, Double Bay, NSW, 2000, AU",
+      "contact_context": null,
+      "given_name": "Amelia",
+      "family_name": "Nguyen",
+      "work_email": null,
+      "work_phone": null,
+      "work_address": null,
+      "company_name": null,
+      "source_updated_at": "2026-09-01T10:00:00"
+    },
+    {
+      "record_key": "c00000",
+      "source_system": "Mailchimp",
+      "source_record_id": "C00000",
+      "name": "Amelia Nguyen",
+      "email": "amelia.nguyen@example.com",
+      "phone": null,
+      "date_of_birth": "1988-04-12",
+      "address": "12 Bay St, Double Bay, NSW, 2000, AU",
+      "contact_context": null,
+      "given_name": "Amelia",
+      "family_name": "Nguyen",
+      "work_email": null,
+      "work_phone": null,
+      "work_address": null,
+      "company_name": null,
+      "source_updated_at": "2026-09-01T10:00:00"
+    }
+  ],
+  "current_groups": [
+    [
+      "a00000",
+      "c00000"
+    ],
+    [
+      "b00000"
+    ]
+  ],
+  "cannot_link": [],
+  "pair_evidence": [
+    {
+      "left_record_key": "a00000",
+      "right_record_key": "b00000",
+      "source_run_id": "splink-v4-fixture",
+      "resolver_version": "splink-v4.0-provisional-v1",
+      "decision": "REVIEW",
+      "evidence_score": 0.007594,
+      "features": [
+        [
+          "rare_email_exact",
+          null
+        ],
+        [
+          "rare_phone_exact",
+          null
+        ],
+        [
+          "shared_email_exact",
+          null
+        ],
+        [
+          "shared_phone_exact",
+          null
+        ],
+        [
+          "home_address_exact",
+          null
+        ],
+        [
+          "work_address_exact",
+          null
+        ],
+        [
+          "name_exact",
+          null
+        ],
+        [
+          "given_name_exact",
+          null
+        ],
+        [
+          "family_name_exact",
+          null
+        ],
+        [
+          "home_postcode_exact",
+          null
+        ],
+        [
+          "company_exact",
+          null
+        ],
+        [
+          "multilingual_name_pair",
+          null
+        ],
+        [
+          "valid_dob_exact",
+          0
+        ],
+        [
+          "valid_dob_contradiction",
+          0
+        ],
+        [
+          "left_dob_is_default",
+          0
+        ],
+        [
+          "right_dob_is_default",
+          0
+        ],
+        [
+          "personal_email_disagrees",
+          null
+        ],
+        [
+          "personal_phone_disagrees",
+          null
+        ],
+        [
+          "name_similarity",
+          null
+        ],
+        [
+          "address_similarity",
+          null
+        ],
+        [
+          "name_ann_similarity",
+          null
+        ],
+        [
+          "address_ann_similarity",
+          null
+        ],
+        [
+          "name_ai_similarity",
+          null
+        ],
+        [
+          "address_ai_similarity",
+          null
+        ]
+      ],
+      "candidate_routes": [
+        "BLOCKING_RULE"
+      ],
+      "evidence_reasons": [
+        "CONFLICTING_PERSONAL_CONTACTS_REVIEW"
+      ],
+      "safeguards_triggered": [
+        "INSUFFICIENT_EVIDENCE_REVIEW"
+      ],
+      "decision_explanation": "Splink match probability 0.008; routed by CONFLICTING_PERSONAL_CONTACTS_REVIEW.",
+      "model_evidence": {
+        "model": "splink",
+        "match_probability": 0.007594,
+        "match_weight": -7.03,
+        "comparisons": [
+          {
+            "comparison": "name_n",
+            "level": "Exact",
+            "match_weight": 7.84
+          },
+          {
+            "comparison": "personal_email_n",
+            "level": "Disagree",
+            "match_weight": -4.12
+          },
+          {
+            "comparison": "personal_phone_n",
+            "level": "Disagree",
+            "match_weight": -3.37
+          },
+          {
+            "comparison": "dob_usable",
+            "level": "Missing",
+            "match_weight": 0.0
+          },
+          {
+            "comparison": "home_address_n",
+            "level": "Exact",
+            "match_weight": 5.91
+          }
+        ],
+        "routing_rule": "CONFLICTING_PERSONAL_CONTACTS_REVIEW"
+      }
+    },
+    {
+      "left_record_key": "a00000",
+      "right_record_key": "c00000",
+      "source_run_id": "splink-v4-fixture",
+      "resolver_version": "splink-v4.0-provisional-v1",
+      "decision": "AUTO_MATCH",
+      "evidence_score": 0.970895,
+      "features": [
+        [
+          "rare_email_exact",
+          null
+        ],
+        [
+          "rare_phone_exact",
+          null
+        ],
+        [
+          "shared_email_exact",
+          null
+        ],
+        [
+          "shared_phone_exact",
+          null
+        ],
+        [
+          "home_address_exact",
+          null
+        ],
+        [
+          "work_address_exact",
+          null
+        ],
+        [
+          "name_exact",
+          null
+        ],
+        [
+          "given_name_exact",
+          null
+        ],
+        [
+          "family_name_exact",
+          null
+        ],
+        [
+          "home_postcode_exact",
+          null
+        ],
+        [
+          "company_exact",
+          null
+        ],
+        [
+          "multilingual_name_pair",
+          null
+        ],
+        [
+          "valid_dob_exact",
+          1
+        ],
+        [
+          "valid_dob_contradiction",
+          0
+        ],
+        [
+          "left_dob_is_default",
+          0
+        ],
+        [
+          "right_dob_is_default",
+          0
+        ],
+        [
+          "personal_email_disagrees",
+          null
+        ],
+        [
+          "personal_phone_disagrees",
+          null
+        ],
+        [
+          "name_similarity",
+          null
+        ],
+        [
+          "address_similarity",
+          null
+        ],
+        [
+          "name_ann_similarity",
+          null
+        ],
+        [
+          "address_ann_similarity",
+          null
+        ],
+        [
+          "name_ai_similarity",
+          null
+        ],
+        [
+          "address_ai_similarity",
+          null
+        ]
+      ],
+      "candidate_routes": [
+        "BLOCKING_RULE"
+      ],
+      "evidence_reasons": [
+        "PERSONAL_CONTACT_AND_DOB"
+      ],
+      "safeguards_triggered": [],
+      "decision_explanation": "Splink match probability 0.971; routed by PERSONAL_CONTACT_AND_DOB.",
+      "model_evidence": {
+        "model": "splink",
+        "match_probability": 0.970895,
+        "match_weight": 5.06,
+        "comparisons": [
+          {
+            "comparison": "name_n",
+            "level": "Normalised edit similarity >= 0.9",
+            "match_weight": 4.46
+          },
+          {
+            "comparison": "personal_email_n",
+            "level": "Exact",
+            "match_weight": 9.72
+          },
+          {
+            "comparison": "personal_phone_n",
+            "level": "Missing",
+            "match_weight": 0.0
+          },
+          {
+            "comparison": "dob_usable",
+            "level": "Exact",
+            "match_weight": 6.05
+          },
+          {
+            "comparison": "home_address_n",
+            "level": "Disagree",
+            "match_weight": -1.88
+          }
+        ],
+        "routing_rule": "PERSONAL_CONTACT_AND_DOB"
+      }
+    },
+    {
+      "left_record_key": "b00000",
+      "right_record_key": "c00000",
+      "source_run_id": "splink-v4-fixture",
+      "resolver_version": "splink-v4.0-provisional-v1",
+      "decision": "REVIEW",
+      "evidence_score": 0.568874,
+      "features": [
+        [
+          "rare_email_exact",
+          null
+        ],
+        [
+          "rare_phone_exact",
+          null
+        ],
+        [
+          "shared_email_exact",
+          null
+        ],
+        [
+          "shared_phone_exact",
+          null
+        ],
+        [
+          "home_address_exact",
+          null
+        ],
+        [
+          "work_address_exact",
+          null
+        ],
+        [
+          "name_exact",
+          null
+        ],
+        [
+          "given_name_exact",
+          null
+        ],
+        [
+          "family_name_exact",
+          null
+        ],
+        [
+          "home_postcode_exact",
+          null
+        ],
+        [
+          "company_exact",
+          null
+        ],
+        [
+          "multilingual_name_pair",
+          null
+        ],
+        [
+          "valid_dob_exact",
+          0
+        ],
+        [
+          "valid_dob_contradiction",
+          0
+        ],
+        [
+          "left_dob_is_default",
+          0
+        ],
+        [
+          "right_dob_is_default",
+          0
+        ],
+        [
+          "personal_email_disagrees",
+          null
+        ],
+        [
+          "personal_phone_disagrees",
+          null
+        ],
+        [
+          "name_similarity",
+          null
+        ],
+        [
+          "address_similarity",
+          null
+        ],
+        [
+          "name_ann_similarity",
+          null
+        ],
+        [
+          "address_ann_similarity",
+          null
+        ],
+        [
+          "name_ai_similarity",
+          null
+        ],
+        [
+          "address_ai_similarity",
+          null
+        ]
+      ],
+      "candidate_routes": [
+        "BLOCKING_RULE"
+      ],
+      "evidence_reasons": [
+        "INSUFFICIENT_EVIDENCE_REVIEW"
+      ],
+      "safeguards_triggered": [
+        "INSUFFICIENT_EVIDENCE_REVIEW"
+      ],
+      "decision_explanation": "Splink match probability 0.569; routed by INSUFFICIENT_EVIDENCE_REVIEW.",
+      "model_evidence": {
+        "model": "splink",
+        "match_probability": 0.568874,
+        "match_weight": 0.4,
+        "comparisons": [
+          {
+            "comparison": "name_n",
+            "level": "Normalised edit similarity >= 0.9",
+            "match_weight": 6.52
+          },
+          {
+            "comparison": "personal_email_n",
+            "level": "Missing",
+            "match_weight": 0.0
+          },
+          {
+            "comparison": "personal_phone_n",
+            "level": "Exact",
+            "match_weight": 9.81
+          },
+          {
+            "comparison": "dob_usable",
+            "level": "Missing",
+            "match_weight": 0.0
+          },
+          {
+            "comparison": "home_address_n",
+            "level": "Disagree",
+            "match_weight": -2.64
+          }
+        ],
+        "routing_rule": "INSUFFICIENT_EVIDENCE_REVIEW"
+      }
+    }
+  ],
+  "golden_fields": [],
+  "evidence_fingerprint": "bf2e2ce3f7a12237e489c1ba524645f268ef194ac14c62a84ad725c2b021bbcc",
+  "masked": false,
+  "review_reasons": {
+    "reasons": [
+      {
+        "code": "CONFLICTING_PERSONAL_CONTACTS_REVIEW",
+        "tag": "Contacts conflict",
+        "title": "Same name and address, conflicting personal contacts",
+        "detail": "1 pair scored 0.8% match probability; the resolver routed it to a steward.",
+        "facts": [
+          "Not established: a birth date is missing; no shared personal email or phone."
+        ],
+        "gaps": [
+          "DOB_MISSING",
+          "NO_PERSONAL_CONTACT"
+        ],
+        "records": [
+          "a00000",
+          "b00000"
+        ],
+        "pairs": 1
+      },
+      {
+        "code": "INSUFFICIENT_EVIDENCE_REVIEW",
+        "tag": "No personal contact",
+        "title": "Probable match without independent personal evidence",
+        "detail": "1 pair scored 56.9% match probability, but a score alone does not merge guests. The resolver merges automatically only with a shared personal email or phone, or an exact name with a compatible birth date.",
+        "facts": [
+          "Not established: a birth date is missing; no shared personal email or phone."
+        ],
+        "gaps": [
+          "DOB_MISSING",
+          "NO_PERSONAL_CONTACT"
+        ],
+        "records": [
+          "b00000",
+          "c00000"
+        ],
+        "pairs": 1
+      }
+    ],
+    "notes": [
+      "The resolver currently holds these records as 2 separate guests."
+    ],
+    "graph_checks_imported": false
+  },
+  "model_version": null
+}

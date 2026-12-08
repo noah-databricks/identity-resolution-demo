@@ -1,0 +1,52 @@
+name: hybrid_identity_release
+classification: truth-restricted
+owner: hidden_evaluator
+
+inputs:
+  current_predictions: resolution.frozen_identity_predictions
+  prediction_manifests: resolution.prediction_manifests
+  pipeline_artifact_manifests: resolution.pipeline_artifact_manifests
+  candidate_pairs: resolution.candidate_pairs
+  match_decisions: resolution.match_decisions
+  record_truth: truth.identity_record_truth
+  hard_negatives: truth.hard_negative_cases
+  curated_scenarios: truth.curated_scenario_cases
+  snowflake_attestation: evaluation.interoperability_attestations
+
+thresholds:
+  candidate_recall_overall: {operator: ">=", value: 0.97}
+  candidate_recall_challenge: {operator: ">=", value: 0.95}
+  pairwise_precision: {operator: ">=", value: 0.99}
+  pairwise_recall: {operator: ">=", value: 0.90}
+  false_merge_pair_rate: {operator: "<", value: 0.005}
+  hard_negative_protection: {operator: "=", value: 1.0}
+  curated_scenario_pass_rate: {operator: "=", value: 1.0}
+  truth_leakage_violations: {operator: "=", value: 0.0}
+  idempotent_repeat: {operator: "=", value: 1.0}
+  snowflake_gold_interoperability: {operator: "=", value: 1.0}
+
+baseline_policy:
+  baseline_resolver: identity_match_v1
+  requirements:
+    - current pairwise F1 is strictly greater than baseline
+    - current pairwise recall is strictly greater than baseline
+    - current precision still satisfies the absolute 0.99 release gate
+    - current false-merge pair rate still satisfies the absolute 0.005 release gate
+
+candidate_semantics:
+  pair_order: left_record_key < right_record_key
+  truth_pair: two benchmark records with the same truth_person_id
+  recovered_pair: canonical pair exists in resolution.candidate_pairs
+  challenge_pair: both records have evaluation_split == challenge_holdout
+  ann_incremental_true_pair: a recovered truth pair with ANN provenance and no deterministic provenance
+
+scenario_semantics:
+  decision_source: resolution.match_decisions
+  required_fields: [decision, candidate_routes, candidate_representations, safeguards_triggered]
+  all_seven_required: true
+  outcome_hidden_from_resolver: true
+
+interop_attestation:
+  consumer_system: SNOWFLAKE
+  required_status: PASSED
+  required_evidence: [external_query_id, reader_role, gold_object_count, observed_row_count, gold_content_hash, verified_at]

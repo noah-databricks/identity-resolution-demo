@@ -1,0 +1,36 @@
+/* Golden record view (guest-view.js). */
+#guest-view{height:calc(100dvh - 58px);overflow:auto;background:var(--subtle)}
+.gv{max-width:1240px;margin:0 auto;padding:18px 32px 48px}
+.gv-top{margin-bottom:18px}.gv-top .link{padding:0;font-size:12px}
+.gv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:20px}
+.gv-head h1{font-size:20px;overflow-wrap:anywhere}.gv-head p{margin-top:6px}
+.gv-id code{font-family:ui-monospace,SFMono-Regular,monospace;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.gv-redirect{font-size:13px}.gv-redirect .link{font-size:13px}
+.gv-actions{flex-shrink:0}.gv-actions button{padding:8px 16px}
+.gv-undo{margin:0 0 20px;padding:16px 18px;background:var(--selection);border:1px solid var(--border);border-radius:7px;line-height:1.5}
+.gv-undo h3{margin-bottom:6px}.gv-undo p{font-size:12px;margin:4px 0}.gv-undo p small{color:var(--muted);font-size:11px}
+.gv-undo label{display:block;font-size:11px;margin:12px 0 6px}.gv-undo textarea{max-width:640px;background:var(--surface)}
+.gv-undo-actions{display:flex;gap:8px;margin-top:10px}
+.gv-body{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:20px;align-items:start}
+.gv section{min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:16px 18px}
+.gv section.gv-undo{background:var(--selection)}
+.gv section h2{font-size:13px;margin-bottom:10px}
+.gv-table{width:100%;border-collapse:collapse;font-size:12px}
+.gv-table th,.gv-table td{padding:9px 10px 9px 0;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;line-height:1.5;overflow-wrap:anywhere}
+.gv-table tr:last-child th,.gv-table tr:last-child td{border-bottom:0}
+.gv-table thead th{font-size:10px;font-weight:400;color:var(--muted);padding-top:0}
+.gv-table tbody th{font-weight:400;color:var(--muted);white-space:nowrap;width:1%;padding-right:18px}
+.gv-table small{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+.gv-table td:nth-child(4){white-space:nowrap}
+.gv-history ol{list-style:none;margin:0;padding:0}
+.gv-history li{padding:10px 0;border-top:1px solid var(--border);font-size:12px;line-height:1.5}
+.gv-history li:first-child{border-top:0;padding-top:0}
+.gv-history li small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.gv-history q{display:block;margin-top:5px;color:var(--foreground);quotes:none;overflow-wrap:anywhere}
+.gv-history .link,.gv-table .link{font-size:12px;padding:0}
+.gv-source{margin-top:20px}.gv-scroll{overflow:auto}
+.gv-records tbody th{color:var(--foreground);font-weight:500}.gv-records td{min-width:130px}
+@media(max-width:1100px){.gv-body{grid-template-columns:1fr}}
+/* Guest search results in the queue pane. */
+.queue.guests .lean-filter,.queue.guests #sort,.queue.guests .paging{display:none}
+.gv .gv-ref{font-family:ui-monospace,SFMono-Regular,monospace;font-size:11px}

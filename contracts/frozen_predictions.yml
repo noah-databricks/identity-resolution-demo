@@ -1,0 +1,30 @@
+name: frozen_identity_predictions
+classification: evaluator-visible
+immutable_when: prediction_manifests.status == FROZEN
+columns:
+  prediction_version: {type: string, nullable: false}
+  identity_record_id: {type: string, nullable: false}
+  predicted_cluster_id: {type: string, nullable: false}
+  decision: {type: string, nullable: false}
+  prediction_confidence: {type: decimal, nullable: true}
+  frozen_at: {type: timestamp, nullable: false}
+manifest:
+  required_columns:
+    - prediction_version
+    - resolver_version
+    - status
+    - expected_record_count
+    - prediction_content_hash
+    - frozen_at
+baseline_and_repeat_rules:
+  baseline:
+    description: identity_match_v1 remains frozen and is evaluated with the same hidden population and metric oracle as v2.
+    required_comparison:
+      - v2_pairwise_f1 > v1_pairwise_f1
+      - v2_pairwise_recall > v1_pairwise_recall
+      - v2_pairwise_precision >= 0.99
+      - v2_false_merge_pair_rate < 0.005
+  idempotency:
+    description: A separately frozen repeat run must have identical predictions and every pipeline artifact.
+    required_equal_fields: [resolver_version, expected_record_count, prediction_content_hash]
+    artifact_contract: pipeline_artifact_manifest.yml

@@ -1,0 +1,28 @@
+name: source_identity_records
+classification: resolver-visible
+primary_key: [source_system, source_record_id]
+forbidden_name_patterns: [truth, canonical, corruption, seed, difficulty]
+columns:
+  source_system: {type: string, nullable: false}
+  source_record_id: {type: string, nullable: false}
+  given_name: {type: string, nullable: true}
+  family_name: {type: string, nullable: true}
+  full_name: {type: string, nullable: true}
+  personal_email: {type: string, nullable: true}
+  work_email: {type: string, nullable: true}
+  personal_phone: {type: string, nullable: true}
+  work_phone: {type: string, nullable: true}
+  date_of_birth: {type: date, nullable: true}
+  home_address_line1: {type: string, nullable: true}
+  home_suburb: {type: string, nullable: true}
+  home_state: {type: string, nullable: true}
+  home_postcode: {type: string, nullable: true}
+  home_country: {type: string, nullable: true}
+  work_address_line1: {type: string, nullable: true}
+  work_suburb: {type: string, nullable: true}
+  work_state: {type: string, nullable: true}
+  work_postcode: {type: string, nullable: true}
+  work_country: {type: string, nullable: true}
+  company_name: {type: string, nullable: true}
+  source_updated_at: {type: timestamp, nullable: true}
+

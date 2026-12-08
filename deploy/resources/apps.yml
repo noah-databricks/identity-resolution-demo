@@ -1,0 +1,31 @@
+resources:
+  apps:
+    steward:
+      name: larkhaven-steward
+      description: Larkhaven guest identity review workspace (Steward app + review agent)
+      source_code_path: ../../apps/steward
+      resources:
+        - name: postgres
+          postgres:
+            branch: ${resources.postgres_projects.steward_db.name}/branches/production
+            database: ${resources.postgres_projects.steward_db.name}/branches/production/databases/databricks-postgres
+            permission: CAN_CONNECT_AND_CREATE
+        - name: experiment
+          experiment:
+            experiment_id: ${resources.experiments.review_agent_experiment.id}
+            permission: CAN_EDIT
+      config:
+        command: ['python', 'api.py']
+        env:
+          # PGHOST, PGDATABASE and PGUSER are injected from the postgres resource.
+          - name: LAKEBASE_ENDPOINT
+            value: projects/larkhaven-steward/branches/production/endpoints/primary
+          - name: REVIEW_MODEL
+            value: ${var.catalog}.steward_ai.review_agent
+          - name: MLFLOW_EXPERIMENT_ID
+            value_from: experiment
+
+    presenter:
+      name: larkhaven-identity-presenter
+      description: Identity resolution explainer (read-only release evidence)
+      source_code_path: ../../apps/identity-presenter

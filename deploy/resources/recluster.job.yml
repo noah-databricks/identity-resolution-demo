@@ -1,0 +1,58 @@
+# Re-clusters the current Splink scores into a new release, honouring the steward
+# decisions published to Gold (resolution/splink_v4/stewardship.py): must-links,
+# cannot-links, persistent steward guest IDs and golden-field choices. No
+# retraining or rescoring, so it takes minutes. Import the new release into the
+# Steward app afterwards (demo-runbook/RUNBOOK.md, "Golden record that persists").
+resources:
+  jobs:
+    recluster:
+      name: larkhaven-identity-recluster
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      parameters:
+        - name: release_id
+          default: splink-v4-release-2
+      environments:
+        - environment_key: serverless
+          spec:
+            client: "4"
+        - environment_key: splink
+          spec:
+            client: "4"
+            dependencies:
+              - splink==4.0.17
+              - phonenumbers==9.0.14
+              - mlflow==3.1.4
+      tasks:
+        - task_key: cluster
+          environment_key: splink
+          timeout_seconds: 3600
+          notebook_task:
+            notebook_path: ../../resolution/splink_v4/run.py
+            base_parameters:
+              stage: cluster
+              schema: ${var.catalog}.resolution_splink_v4
+              prefix: ''
+              source_table: ${var.source_table}
+              release_id: '{{job.parameters.release_id}}'
+              job_run_id: '{{job.run_id}}'
+        - task_key: release
+          depends_on: [{task_key: cluster}]
+          environment_key: splink
+          timeout_seconds: 3600
+          notebook_task:
+            notebook_path: ../../resolution/splink_v4/run.py
+            base_parameters:
+              stage: release
+              schema: ${var.catalog}.resolution_splink_v4
+              prefix: ''
+              source_table: ${var.source_table}
+              release_id: '{{job.parameters.release_id}}'
+              job_run_id: '{{job.run_id}}'
+        - task_key: publish_gold
+          depends_on: [{task_key: release}]
+          environment_key: serverless
+          spark_python_task:
+            python_file: ../tasks/publish_gold.py
+            parameters: ['--release-id', '{{job.parameters.release_id}}', '--catalog', '${var.catalog}']

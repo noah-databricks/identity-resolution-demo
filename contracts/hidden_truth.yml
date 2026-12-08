@@ -1,0 +1,50 @@
+classification: truth-restricted
+allowed_consumers: [synthetic_generator, hidden_evaluator]
+denied_consumers: [resolver, steward_app, explainer_app, benchmark_app_later, snowflake_source]
+tables:
+  identity_record_truth:
+    columns: [identity_record_id, truth_person_id, source_system, evaluation_split, include_in_benchmark]
+  identity_record_cohorts:
+    columns: [identity_record_id, cohort_name, cohort_value]
+  hard_negative_cases:
+    columns: [case_id, scenario_type, left_identity_record_id, right_identity_record_id, presenter_narrative, expected_same_person]
+  curated_scenario_cases:
+    purpose: Seven truth-restricted acceptance cases for release validation and the later presenter-only explainer.
+    primary_key: [scenario_key]
+    columns:
+      - scenario_key
+      - left_identity_record_id
+      - right_identity_record_id
+      - expected_same_person
+      - expected_decision
+      - expected_candidate_route
+      - required_safeguard
+      - presenter_narrative
+    allowed_scenario_keys:
+      - hangul_english
+      - corporate_shared_contact
+      - household_parent_child
+      - default_dob
+      - typo_sparse_booking
+      - within_source_duplicate
+      - english_chinese_name
+    allowed_candidate_routes:
+      - ANN_MULTILINGUAL
+      - DETERMINISTIC_SHARED_CONTACT
+      - DETERMINISTIC_HOUSEHOLD
+      - DETERMINISTIC_PERSONAL_CONTEXT
+      - ANN_NAME_OR_ADDRESS
+      - WITHIN_SOURCE
+      - ANN_ADDRESS_CONTEXT
+    allowed_required_safeguards:
+      - MULTILINGUAL_CORROBORATION
+      - PERSONAL_CONTRADICTION
+      - VALID_DOB_CONFLICT
+      - IGNORE_SOURCE_DEFAULT_DOB
+      - INSUFFICIENT_EVIDENCE_REVIEW
+      - WITHIN_SOURCE_ALLOWED
+      - INDEPENDENT_CONTEXT_REQUIRED
+    rules:
+      - Resolver-visible schemas receive only the opaque record IDs, never the scenario key or expected values.
+      - english_chinese_name must be retrieved by ANN_ADDRESS_CONTEXT, never a manufactured Emily/Yutong name equivalence.
+      - default_dob must require the IGNORE_SOURCE_DEFAULT_DOB safeguard.
